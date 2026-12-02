@@ -407,7 +407,7 @@ html.pl-js .pl-anim.pl-anim--pop.is-in { transform: none; }
   box-shadow: 0 10px 22px rgba(255, 196, 0, .4);
 }
 /* ===================== FOOTER ===================== */
-.pl-footer { background: var(--pl-ink); color: #cfcfc6; }
+.pl-footer { background: var(--pl-ink); color: #cfcfc6; padding: 72px 24px 8px !important; }
 .pl-footer .pl-foot-brand .pl-wordmark,
 .pl-footer h2, .pl-footer h3 { color: #fff; }
 .pl-footer p { color: #b9b9af; }
@@ -425,6 +425,18 @@ html.pl-js .pl-anim.pl-anim--pop.is-in { transform: none; }
   .pl-foot-brand { grid-column: auto; }
 }
 .pl-foot-brand figure { margin: 0; }
+/* WordPress flow layout adds margin-top to every non-first block, so columns
+   started at different heights. Reset, then space each column the same way. */
+.pl-footer .pl-foot-grid > *,
+.pl-footer .pl-foot-links > *,
+.pl-footer .pl-foot-col > *,
+.pl-footer .pl-foot-brand > * { margin-block: 0 !important; }
+.pl-footer .pl-foot-brand .wp-block-image { display: inline-block; vertical-align: middle; margin: 0 10px 0 0 !important; }
+.pl-footer .pl-foot-brand .pl-wordmark { display: inline-block; vertical-align: middle; line-height: 1; }
+.pl-footer .pl-foot-brand > p:not(.pl-wordmark) { margin-top: 18px !important; max-width: 34ch; }
+.pl-footer .pl-foot-brand > .pl-foot-email { margin-top: 20px !important; }
+.pl-footer .pl-foot-col > .pl-foot-label { margin: 10px 0 18px !important; }
+.pl-footer .pl-foot-col > p:not(.pl-foot-label) + p { margin-top: 14px !important; }
 .pl-brand figure { margin: 0; }
 .pl-footer ul { list-style: none; margin: 0; padding: 0; }
 .pl-footer li { margin: 0 0 11px; }
@@ -437,7 +449,7 @@ html.pl-js .pl-anim.pl-anim--pop.is-in { transform: none; }
   font-size: 12px;
   font-weight: 700;
 }
-.pl-foot-brand img { height: 40px; width: auto; margin-bottom: 14px; filter: brightness(0) invert(1); }
+.pl-foot-brand img { height: 40px; width: auto; display: block; filter: brightness(0) invert(1); }
 .pl-foot-brand .pl-wordmark { font-weight: 800; font-size: 22px; letter-spacing: .01em; }
 .pl-foot-email a {
   display: inline-block;
